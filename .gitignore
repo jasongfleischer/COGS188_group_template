@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+.env
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Training artifacts (large; keep on DataHub or share via Drive)
+runs/
+*.zip
+*.pt
+tensorboard/
+
+# Demo videos (commit only short clips deliberately with `git add -f`)
+demos/*.mp4
+demos/*.gif
