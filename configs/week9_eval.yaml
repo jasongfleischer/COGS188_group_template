@@ -1,0 +1,27 @@
+# Week 9 evaluation: DQN checkpoints vs an A* robot in the same learner slot, three scenarios, held-out seeds.
+# Used by scripts/eval_week9_dqn.py. The DQN architecture must match the checkpoints being loaded.
+name: week9_eval
+layout: tiny
+saboteur_kind: goal_blocker      # the saboteur in the "blind" and "monitored" scenarios
+env:
+  n_agents: 4
+  max_steps: 500
+  sensor_range: 1
+planner: {horizon: 32, replan_every: 8, stuck_limit: 6, yield_prob: 0.5, quarantine_steps: 0}  # 0: PR #8 default
+saboteur:
+  common: {camouflage: 0.2}
+  goal_blocker: {block_distance: 5}
+  corridor_parker: {park_steps: 15, lookahead: 12}
+  shelf_hider: {cooldown: 20}
+monitor: data/models/logistic_v2.joblib   # gitignored; copied from the Week 7 run (see docs/week9_dqn.md)
+dqn:
+  hidden: 128
+  pickup_bonus: 1.0              # only affects the reported shaped return, not the delivery counts
+eval_eps: 0.0                    # greedy evaluation, no gradient updates
+# 30 held-out episodes: never used for training, validation or selecting a variant.
+eval_seeds: [10000, 10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009,
+             10010, 10011, 10012, 10013, 10014, 10015, 10016, 10017, 10018, 10019,
+             10020, 10021, 10022, 10023, 10024, 10025, 10026, 10027, 10028, 10029]
+smoke_seeds: [19000, 19001]      # integration smoke test only (never reported as performance)
+# Seeds that must not appear in eval_seeds: the Week 8 validation seeds (and the pilot validation seeds, Week 9).
+reserved_seeds: [9000, 9001, 9002, 9003, 9004, 9100, 9101, 9102, 9103, 9104, 19000, 19001]

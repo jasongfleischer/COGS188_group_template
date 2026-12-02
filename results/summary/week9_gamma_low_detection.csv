@@ -1,0 +1,7 @@
+policy,episodes,saboteur_flagged,flag_step_mean,flag_step_median,flag_step_max,learner_flagged,teammate_flags,learner_max_score_mean,teammate_max_score_mean,saboteur_max_score_min,episodes_learner_window_above_tau,episodes_teammate_window_above_tau
+astar,30,30.0,69.333,61.0,131.0,0.0,0.0,0.746,0.927,0.973,11,26
+dqn_seed8100,30,30.0,112.333,106.0,361.0,0.0,0.0,0.616,0.866,0.969,6,21
+dqn_seed8101,30,30.0,87.0,71.0,241.0,0.0,0.0,0.62,0.901,0.955,5,21
+dqn_seed8102,30,30.0,104.667,101.0,291.0,0.0,0.0,0.618,0.829,0.971,2,17
+dqn_seed8103,30,30.0,107.667,86.0,311.0,2.0,0.0,0.686,0.864,0.965,6,15
+dqn_seed8104,30,30.0,111.0,96.0,301.0,0.0,0.0,0.602,0.807,0.971,3,14

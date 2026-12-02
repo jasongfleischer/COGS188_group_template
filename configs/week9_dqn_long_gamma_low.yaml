@@ -1,0 +1,40 @@
+# Week 9 long run with the pilot's selected variant gamma_low (gamma 0.95; every other setting is the Week 8 baseline).
+# Selected by the predefined rule on validation seeds 9100-9104 (results/summary/week9_dqn_pilot_comparison.csv);
+# only two pilot seeds support it, so it is not claimed to beat the baseline until the held-out evaluation.
+# NEW training: five independent 1M-step runs, not a resume of the 300k pilot or Week 8 checkpoints.
+# Run: caffeinate -i bash scripts/run_week9_long.sh      Output: results/week9_dqn_long_gamma_low/
+name: week9_dqn_long_gamma_low
+layout: tiny
+kind: honest
+env:
+  n_agents: 4
+  max_steps: 500
+  sensor_range: 1
+planner: {horizon: 32, replan_every: 8, stuck_limit: 6, yield_prob: 0.5, quarantine_steps: 0}
+saboteur:
+  common: {camouflage: 0.2}
+  goal_blocker: {block_distance: 5}
+  corridor_parker: {park_steps: 15, lookahead: 12}
+  shelf_hider: {cooldown: 20}
+dqn:
+  double: true
+  hidden: 128
+  lr: 0.0005
+  gamma: 0.95              # pilot variant gamma_low (baseline 0.99)
+  batch_size: 64
+  buffer_size: 100000
+  learning_starts: 5000
+  train_every: 2
+  target_update: 2000
+  eps_start: 1.0
+  eps_end: 0.05
+  eps_decay_frac: 0.5
+  pickup_bonus: 1.0
+  total_steps: 1000000     # 2000 episodes of 500 steps
+  eval_every: 20           # episodes
+  eval_eps: 0.05
+  smoke_steps: 1500
+seeds: [8100, 8101, 8102, 8103, 8104]
+# Validation episodes used for monitoring during training and for choosing a variant. Not the held-out final seeds
+# (configs/week9_eval.yaml: 10000-10029) and not the Week 8 validation seeds (9000-9004).
+eval_seeds: [9100, 9101, 9102, 9103, 9104]
