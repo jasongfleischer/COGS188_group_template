@@ -1,5 +1,6 @@
 gymnasium==1.4.0
 ImageIO==2.38.2
+imageio-ffmpeg==0.8.2
 matplotlib==3.11.2
 metadrive-simulator==0.4.3
 numpy==2.4.6

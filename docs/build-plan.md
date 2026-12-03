@@ -109,10 +109,10 @@ results/  (episodes/, figures/, run_registry.csv, budget.md, lr_sweep.csv)
 
 **Concept:** before you design anything around the observation, look at it. This is the PEAS lecture in practice. You're identifying the agent's Sensors (the 259-dim observation), its Actuators (the 2-dim action), and the Performance signals (the reward and the `info` flags).
 
-- [ ] In `notebooks/01_explore.ipynb`, create an env and print `observation_space`, `action_space`, and `env.config` for traffic, accidents, and horizon.
-- [ ] Step through one episode with random actions. Print the `info` keys at termination. Find the flags for arrival, crash with a vehicle or object, out-of-road, and timeout, plus the route-completion value.
-- [ ] **Find the LiDAR slice.** Look at the obs as you drive toward a vehicle or cone, and work out which 240 indices are LiDAR (they should drop below 1.0 as you get close). Expect them at the end: `obs[19:259]`. Confirm by reading `metadrive/obs/state_obs.py` (`LidarStateObservation.observe`).
-- [ ] Write in the notebook: the index layout, the info-key names, and what value means "no hit."
+- [x] In `notebooks/01_explore.ipynb`, create an env and print `observation_space`, `action_space`, and `env.config` for traffic, accidents, and horizon.
+- [x] Step through one episode with random actions. Print the `info` keys at termination. Find the flags for arrival, crash with a vehicle or object, out-of-road, and timeout, plus the route-completion value.
+- [x] **Find the LiDAR slice.** Look at the obs as you drive toward a vehicle or cone, and work out which 240 indices are LiDAR (they should drop below 1.0 as you get close). Expect them at the end: `obs[19:259]`. Confirm by reading `metadrive/obs/state_obs.py` (`LidarStateObservation.observe`).
+- [x] Write in the notebook: the index layout, the info-key names, and what value means "no hit."
 
 **Check:** you can say which indices are LiDAR, and why 1.0 means "nothing within 50 m."
 
@@ -133,7 +133,7 @@ results/  (episodes/, figures/, run_registry.csv, budget.md, lr_sweep.csv)
 - `LIDAR_SLICE: slice`, as confirmed in Task 1.
 - `make_env(split: str, noise_level: str | tuple = "L0", train_noise: bool = False, seed: int | None = None) -> gymnasium.Env`. Pass `train_noise=True` to sample from L0–L2 at every reset (Task 3).
 
-- [ ] **Write failing tests** in `tests/test_envs.py`:
+- [x] **Write failing tests** in `tests/test_envs.py`:
 
 ```python
 def test_splits_disjoint():
@@ -151,9 +151,9 @@ def test_config_values():
     assert ENV_CONFIG["horizon"] == 1000 and ENV_CONFIG["use_render"] is False
 ```
 
-- [ ] Run `pytest tests/test_envs.py -v` and confirm it fails (import error).
-- [ ] Implement `src/envs.py`. `make_env` builds `MetaDriveEnv({**ENV_CONFIG, "start_seed": s, "num_scenarios": n})` and wraps it in `LidarNoiseWrapper` unless the noise level is L0 and `train_noise=False`. You can stub the wrapper until Task 3.
-- [ ] Run the tests and confirm they pass. Commit.
+- [x] Run `pytest tests/test_envs.py -v` and confirm it fails (import error).
+- [x] Implement `src/envs.py`. `make_env` builds `MetaDriveEnv({**ENV_CONFIG, "start_seed": s, "num_scenarios": n})` and wraps it in `LidarNoiseWrapper` unless the noise level is L0 and `train_noise=False`. You can stub the wrapper until Task 3.
+- [x] Run the tests and confirm they pass. Commit.
 
 **Questions:**
 1. Why is `train_fixed` a subset of `train_varied` rather than a separate set? What confound does that avoid?
@@ -170,7 +170,7 @@ def test_config_values():
 - `corrupt_lidar(lidar: np.ndarray, level: tuple[float, float, float], rng: np.random.Generator) -> np.ndarray`
 - `class LidarNoiseWrapper(gymnasium.ObservationWrapper)`, constructed as `__init__(env, level="L0", train_levels: list[str] | None = None, seed=None)`. If `train_levels` is set, it samples one level uniformly at every `reset`. It only corrupts `obs[LIDAR_SLICE]`. `reset(seed=s)` also reseeds its RNG from `s`, so each scenario gets identical noise across policies.
 
-- [ ] **Write failing tests** in `tests/test_noise.py`:
+- [x] **Write failing tests** in `tests/test_noise.py`:
 
 ```python
 rng = lambda: np.random.default_rng(0)
@@ -210,10 +210,10 @@ def test_wrapper_leaves_non_lidar_dims():
     env.close(); clean.close()
 ```
 
-- [ ] Run and confirm the tests fail.
-- [ ] Implement `corrupt_lidar` (about 6 lines of numpy) and the wrapper. Hint: `hit = lidar < 1.0`.
-- [ ] Run and confirm the tests pass. Then plot clean vs. L1/L2/L3 LiDAR for one frame in your notebook. That plot becomes a report figure.
-- [ ] Commit.
+- [x] Run and confirm the tests fail.
+- [x] Implement `corrupt_lidar` (about 6 lines of numpy) and the wrapper. Hint: `hit = lidar < 1.0`.
+- [x] Run and confirm the tests pass. Then plot clean vs. L1/L2/L3 LiDAR for one frame in your notebook. That plot becomes a report figure.
+- [x] Commit.
 
 **Questions:**
 1. Why sample the level per *episode* rather than per *step*?
